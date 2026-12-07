@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Target Name="COACheckPrerequisites" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(Platform)' != 'Win32'" Text="COA requires the Win32 (x86) project platform." />
+    <Error Condition="!Exists('$(IrvineDir)\Irvine32.inc')" Text="Irvine32.inc missing under $(IrvineDir). See README.md." />
+    <Error Condition="!Exists('$(IrvineDir)\SmallWin.inc')" Text="SmallWin.inc missing under $(IrvineDir). Extract the complete Irvine distribution." />
+    <Error Condition="!Exists('$(IrvineDir)\VirtualKeys.inc')" Text="VirtualKeys.inc missing under $(IrvineDir). Extract the complete Irvine distribution." />
+    <Error Condition="!Exists('$(IrvineDir)\Irvine32.lib')" Text="Irvine32.lib missing under $(IrvineDir). Use the 32-bit library." />
+    <Error Condition="!Exists('$(COACommonDir)COAOutput.inc')" Text="COAOutput.inc missing. Restore the starter directory." />
+    <Message Importance="High" Text="COA: $(Platform) / $(Configuration); IrvineDir=$(IrvineDir)" />
+  </Target>
+</Project>
